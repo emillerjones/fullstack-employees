@@ -1,5 +1,9 @@
 import express from "express";
-const app = express();
-export default app;
+import router from "./api/employees.js";
 
-// TODO: this file!
+const app = express();
+
+app.use(express.json());
+app.use("/", router);
+
+export default app;

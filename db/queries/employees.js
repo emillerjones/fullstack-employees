@@ -16,6 +16,10 @@ export async function createEmployee({ name, birthday, salary }) {
 /** @returns all employees */
 export async function getEmployees() {
   // TODO
+  console.log("get all employees");
+  const text = 'SELECT * FROM EMPLOYEES';
+  const res = await db.query(text)
+  return res.rows;
 }
 
 /**
@@ -24,6 +28,11 @@ export async function getEmployees() {
  */
 export async function getEmployee(id) {
   // TODO
+  console.log("get single employee by id");  
+  const text = 'SELECT * FROM EMPLOYEES WHERE EMPLOYEES.ID = $1';
+  const values = [id];
+  const res = await db.query(text, values);
+  return res.rows[0];
 }
 
 /**
@@ -32,6 +41,11 @@ export async function getEmployee(id) {
  */
 export async function updateEmployee({ id, name, birthday, salary }) {
   // TODO
+  console.log("update single employee by id");  
+  const text = 'UPDATE EMPLOYEES SET name = $1, birthday=$2, salary=$3 WHERE EMPLOYEES.ID = $4 RETURNING *';
+  const values = [name, birthday, salary, id];
+  const res = await db.query(text, values);
+  return res.rows[0];
 }
 
 /**
@@ -40,4 +54,9 @@ export async function updateEmployee({ id, name, birthday, salary }) {
  */
 export async function deleteEmployee(id) {
   // TODO
+  console.log("delete single employee by id");  
+  const text = 'DELETE FROM EMPLOYEES WHERE EMPLOYEES.ID = $1 RETURNING *';
+  const values = [id];
+  const res = await db.query(text, values);
+  return res.rows[0];
 }
